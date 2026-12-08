@@ -96,7 +96,7 @@
   border-top: 1px solid var(--line);
 }
 .wd-section--last {
-  padding-bottom: clamp(4rem, 9vw, 7rem);
+  padding-bottom: clamp(4rem, 9vw, 4rem);
 }
 
 .wd-head {
@@ -581,6 +581,44 @@
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+}
+
+/* Wedding page: bottom CTA */
+.wd-cta {
+  display: flex;
+  justify-content: center;
+  padding: clamp(2rem, 3vw, 3rem) 0.5rem;
+}
+.wd-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.95rem 1.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  font-family: "Archivo", "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: linear-gradient(135deg, #f4f4f4 0%, #9a9a9a 45%, #e8e8e8 100%);
+  border-color: transparent;
+  color: #050505;
+  transform: translateY(-2px);
+}
+.wd-cta__btn span {
+  transition: transform 0.3s ease;
+}
+
+.wd-cta__btn:hover span {
+  transform: translateX(4px);
+}
+@media (max-width: 575.98px) {
+  .wd-cta__btn {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 /* ---------- Footer: copyright only, bottom-left ---------- */

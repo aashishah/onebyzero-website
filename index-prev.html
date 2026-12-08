@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>OneByZero – The Design Studio</title>
+    <link rel="icon" href="media/logos/titlelogo.png" type="image/png" />
+    <meta
+      name="description"
+      content="OneByZero is a design studio specializing in wedding websites, invites and stationery, website design, branding, merch design, print and illustration. Transform your vision into stunning digital and print experiences."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050505" />
+    <meta property="og:title" content="OneByZero – The Design Studio" />
+    <meta
+      property="og:description"
+      content=" Artifacts of intent. We design for things meant to be kept. Wedding suites, album art, book covers, web design, merch design and more."
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Lets CSS know JS is available, so scroll-reveal never hides content for no-JS visitors -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@300..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <!-- ============ NAV ============ -->
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg site-nav" data-bs-theme="dark">
+        <div class="container-xl">
+          <a class="navbar-brand" href="#home">
+            <img src="media/logos/onebyzero_hw.png" alt="OneByZero Studios" />
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+              <li class="nav-item">
+                <a class="nav-link" href="#home">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#recent-projects">Recent Work</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#services">Services</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#frequently-asked-questions">FAQ</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#contact-us">Contact Us</a>
+              </li>
+            </ul>
+            <a
+              class="btn-obz btn-obz--primary btn-obz--sm ms-lg-4 mt-3 mt-lg-0"
+              href="#contact-us"
+              >Start a project</a
+            >
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="home">
+        <div class="hero__bg" aria-hidden="true">
+          <span class="blob blob--1"></span>
+          <span class="blob blob--2"></span>
+          <span class="blob blob--3"></span>
+        </div>
+        <div class="hero__grain" aria-hidden="true"></div>
+
+        <!-- Chrome infinity (three.js). The SVG shows if WebGL is unavailable or still loading. -->
+        <div class="hero__visual" id="heroVisual" aria-hidden="true">
+          <svg
+            class="hero__fallback"
+            viewBox="0 0 200 100"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <linearGradient id="infGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff" />
+                <stop offset=".55" stop-color="#8d9199" />
+                <stop offset="1" stop-color="#e9eaed" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M100 50 C130 10 190 10 190 50 C190 90 130 90 100 50 C70 10 10 10 10 50 C10 90 70 90 100 50 Z"
+              fill="none"
+              stroke="url(#infGrad)"
+              stroke-width="9"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <canvas id="heroCanvas"></canvas>
+        </div>
+
+        <div class="container-xl hero__inner">
+          <div class="hero__content">
+            <h1 class="hero__title">
+              <span class="line hero-in" style="--i: 1"
+                >One<br />Challenge</span
+              >
+              <span class="line hero-in chrome-text" style="--i: 2"
+                >Infinite Possibilities</span
+              >
+            </h1>
+            <p class="hero__lead hero-in" style="--i: 3">
+              Artifacts of intent. We design for things meant to be kept.
+            </p>
+            <div class="hero__cta hero-in" style="--i: 4">
+              <a class="btn-obz btn-obz--primary" href="#contact-us"
+                >Start a project
+                <span
+                  class="btn-obz__arrow sym sym--spark"
+                  aria-hidden="true"
+                ></span
+              ></a>
+            </div>
+          </div>
+        </div>
+        <a class="hero__scroll" href="#services" aria-label="Scroll to services"
+          ><span></span
+        ></a>
+      </section>
+
+      <!-- ============ MARQUEE ============ -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            <span>Wedding Websites</span><i>✦</i
+            ><span>Invites &amp; Stationery</span><i>/</i><span>Album Art</span
+            ><i>/</i><span>Book Covers</span><i>/</i><span>Web Design</span
+            ><i>/</i><span>Merchandise</span><i>/</i>
+          </div>
+          <div class="marquee__group">
+            <span>Wedding Websites</span><i>✦</i
+            ><span>Invites &amp; Stationery</span><i>/</i><span>Album Art</span
+            ><i>/</i><span>Book Covers</span><i>/</i><span>Web Design</span
+            ><i>/</i><span>Merchandise</span><i>/</i>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ SERVICES ============ -->
+      <section class="section" id="services">
+        <div class="container-xl">
+          <header class="section-head reveal">
+            <p class="eyebrow">What we do</p>
+            <h2>
+              We bring rigorous precision
+              <em class="serif-accent">to expressive craft.</em>
+            </h2>
+            <p class="lead">
+              We build purposeful digital spaces and tactile design; crafted
+              with intent, meant to last, and made to be kept.
+            </p>
+          </header>
+
+          <div class="services-grid">
+            <a
+              class="service-card reveal"
+              href="portfolio/websites.html"
+              data-service="Web"
+            >
+              <span class="service-card__num">01</span>
+              <span class="service-card__icon"
+                ><img src="media/icons/webdesign.svg" alt=""
+              /></span>
+              <div class="service-card__body">
+                <h3>Web Design and Development</h3>
+                <p>
+                  Digital experiences made with deliberate interactions, and
+                  performant code made to outlast fleeting trends.
+                </p>
+              </div>
+              <span class="service-card__go" aria-hidden="true">→</span>
+            </a>
+            <a class="service-card reveal" href="portfolio/album-covers.html">
+              <span class="service-card__num">02</span>
+              <span class="service-card__icon"
+                ><img src="media/icons/music.svg" alt=""
+              /></span>
+              <div class="service-card__body">
+                <h3>Album Cover Design</h3>
+                <p>
+                  Visual identity for sound. Sleeves, gatefolds, and digital
+                  releases designed to give your records a lasting, collectible
+                  presence.
+                </p>
+              </div>
+              <span class="service-card__go" aria-hidden="true">→</span>
+            </a>
+            <a class="service-card reveal" href="portfolio/bookcovers.html">
+              <span class="service-card__num">03</span>
+              <span class="service-card__icon"
+                ><img src="media/icons/book.svg" alt=""
+              /></span>
+              <div class="service-card__body">
+                <h3>Book Cover Design</h3>
+                <p>
+                  Form and typography tailored to the story within. Designed to
+                  carry weight on a shelf and feel distinct in the hand.
+                </p>
+              </div>
+              <span class="service-card__go" aria-hidden="true">→</span>
+            </a>
+            <a
+              class="service-card reveal"
+              href="portfolio/weddings.html"
+              data-service="Wedding"
+            >
+              <span class="service-card__num">04</span>
+              <span class="service-card__icon"
+                ><img src="media/icons/wedding.svg" alt=""
+              /></span>
+              <div class="service-card__body">
+                <h3>Wedding Design</h3>
+                <p>
+                  Bespoke paper suites, invitations, and event sites designed as
+                  one cohesive world for your celebration.
+                </p>
+              </div>
+              <span class="service-card__go" aria-hidden="true">→</span>
+            </a>
+            <a class="service-card reveal" href="portfolio/merch.html">
+              <span class="service-card__num">05</span>
+              <span class="service-card__icon"
+                ><img src="media/icons/shirt.svg" alt=""
+              /></span>
+              <div class="service-card__body">
+                <h3>Merchandise &amp; More</h3>
+                <p>
+                  Apparel, limited editions, and curated objects designed with
+                  restraint and substance.
+                </p>
+              </div>
+              <span class="service-card__go" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ RECENT PROJECTS ============ -->
+      <section class="section projects" id="recent-projects">
+        <div class="container-xl">
+          <header class="section-head reveal">
+            <p class="eyebrow">Selected art</p>
+            <h2>Recent <em class="serif-accent">Work</em></h2>
+            <p class="lead">
+              Artifacts from recent collaborations across screen, print, and
+              physical mediums.
+            </p>
+          </header>
+        </div>
+
+        <div class="gallery" aria-label="Recent projects">
+          <div class="gallery__track">
+            <div class="project">
+              <figure class="project__card">
+                <img
+                  src="media/images/carousel2.png"
+                  alt="Redesign of a famous album art cover"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+            <div class="project">
+              <figure class="project__card">
+                <img
+                  src="media/images/ep1.jpg"
+                  alt="Stranger Things commissioned poster"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+            <div class="project">
+              <figure class="project__card">
+                <img
+                  src="media/images/ART.jpg"
+                  alt="Compilation of album artworks"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+            <div class="project">
+              <figure class="project__card">
+                <img
+                  src="media/images/1.jpg"
+                  alt="Album artwork"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+            <div class="project">
+              <figure class="project__card">
+                <img
+                  src="media/images/2.jpg"
+                  alt="Album artwork"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+            <div class="project">
+              <figure class="project__card">
+                <img
+                  src="media/images/carousel1.png"
+                  alt="Landing page design"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+            <div class="project">
+              <figure class="project__card">
+                <img
+                  src="media/images/3.jpg"
+                  alt="Album artwork"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+            <div class="project">
+              <figure class="project__card">
+                <img
+                  src="media/images/4.jpg"
+                  alt="Album artwork"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+            <div class="project">
+              <figure class="project__card">
+                <img
+                  src="media/images/5.jpg"
+                  alt="Album artwork"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+            <div class="project">
+              <figure class="project__card">
+                <img
+                  src="media/images/6.jpg"
+                  alt="Album artwork"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PLANNER PARTNERSHIPS ============ -->
+      <section class="section section--tight" id="partners">
+        <div class="container-xl">
+          <div class="partner reveal">
+            <div>
+              <p class="eyebrow">For planners &amp; studios</p>
+              <h2>
+                Wedding planner, décor or photography studio?
+                <em class="serif-accent">Let's partner.</em>
+              </h2>
+              <p class="lead">
+                Offer your couples a complete, beautifully matched design suite
+                without building an in-house team. We work alongside you or
+                quietly behind the scenes.
+              </p>
+            </div>
+            <div class="partner__side">
+              <ul class="check-list">
+                <li>Referral and white-label options</li>
+                <li>One point of contact for the entire look</li>
+                <li>Designs matched to each event's theme</li>
+              </ul>
+              <a
+                class="btn-obz btn-obz--primary"
+                href="#contact-us"
+                data-service="Other"
+                >Become a partner
+                <span
+                  class="btn-obz__arrow sym sym--spark"
+                  aria-hidden="true"
+                ></span
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FAQ ============ -->
+      <section class="section" id="frequently-asked-questions">
+        <div class="container-xl faq__grid">
+          <header class="section-head faq__head reveal">
+            <p class="eyebrow">FAQ</p>
+            <h2>Frequently asked <em class="serif-accent">questions</em></h2>
+            <a class="btn-obz btn-obz--ghost btn-obz--sm" href="#contact-us"
+              >Still curious? Ask us</a
+            >
+          </header>
+
+          <div class="accordion reveal" id="accordionExample">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseOne"
+                  aria-expanded="true"
+                  aria-controls="collapseOne"
+                >
+                  How can I contact the OneByZero team?
+                </button>
+              </h3>
+              <div
+                id="collapseOne"
+                class="accordion-collapse collapse show"
+                data-bs-parent="#accordionExample"
+              >
+                <div class="accordion-body">
+                  You can reach us through the contact form on our website or by
+                  emailing us at <strong>hello@onebyzero.co.in</strong>. We
+                  typically respond within 24 hours.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseTwo"
+                  aria-expanded="false"
+                  aria-controls="collapseTwo"
+                >
+                  What disciplines do you specialize in?
+                </button>
+              </h3>
+              <div
+                id="collapseTwo"
+                class="accordion-collapse collapse"
+                data-bs-parent="#accordionExample"
+              >
+                <div class="accordion-body">
+                  We focus specifically on custom digital spaces, album and book
+                  covers, wedding stationery, and curated objects or
+                  merchandise. We deliberately do not take on general corporate
+                  identity, pitch decks, or standard marketing collateral.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseThree"
+                  aria-expanded="false"
+                  aria-controls="collapseThree"
+                >
+                  What are your typical project timelines?
+                </button>
+              </h3>
+              <div
+                id="collapseThree"
+                class="accordion-collapse collapse"
+                data-bs-parent="#accordionExample"
+              >
+                <div class="accordion-body">
+                  Timelines vary based on medium and production complexity. We
+                  establish concrete milestones and delivery dates before any
+                  work begins.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseFour"
+                  aria-expanded="false"
+                  aria-controls="collapseFour"
+                >
+                  Do you require a deposit for projects?
+                </button>
+              </h3>
+              <div
+                id="collapseFour"
+                class="accordion-collapse collapse"
+                data-bs-parent="#accordionExample"
+              >
+                <div class="accordion-body">
+                  Yes. We require an initial deposit to secure a slot on our
+                  production calendar and initiate research and concept
+                  development. The remaining balance is billed upon final
+                  approval prior to asset handoff or site deployment.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseFive"
+                  aria-expanded="false"
+                  aria-controls="collapseFive"
+                >
+                  Do you work with international clients?
+                </button>
+              </h3>
+              <div
+                id="collapseFive"
+                class="accordion-collapse collapse"
+                data-bs-parent="#accordionExample"
+              >
+                <div class="accordion-body">
+                  Yes. We collaborate with clients worldwide. Design reviews,
+                  asset handoffs, and feedback loops are handled through
+                  streamlined asynchronous workflows and scheduled check-ins.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseSix"
+                  aria-expanded="false"
+                  aria-controls="collapseSix"
+                >
+                  What is your design process like?
+                </button>
+              </h3>
+              <div
+                id="collapseSix"
+                class="accordion-collapse collapse"
+                data-bs-parent="#accordionExample"
+              >
+                <div class="accordion-body">
+                  We move deliberately from intent to artifact. First,
+                  establishing the aesthetic framework; next, developing and
+                  refining core directions through structured critique; and
+                  finally, translating the design into production-ready physical
+                  files or responsive code.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button
+                  class="accordion-button collapsed"
+                  type="button"
+                  data-bs-toggle="collapse"
+                  data-bs-target="#collapseSeven"
+                  aria-expanded="false"
+                  aria-controls="collapseSeven"
+                >
+                  What deliverables and formats do you provide?
+                </button>
+              </h3>
+              <div
+                id="collapseSeven"
+                class="accordion-collapse collapse"
+                data-bs-parent="#accordionExample"
+              >
+                <div class="accordion-body">
+                  Deliverables are built to production and manufacturing
+                  specifications for your specific medium: <br /><b>Web:</b>
+                  Production-ready code, live staging deployments, and
+                  responsive asset exports.<br />
+                  <b>Print & Covers:</b> Press-ready, bleed-calibrated vector
+                  PDFs (CMYK) alongside digital release art (RGB).<br />
+                  <b>Merchandise:</b> Vector production art, color separation
+                  files, and technical spec sheets for manufacturers.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT ============ -->
+      <section class="section" id="contact-us">
+        <div class="container-xl contact__grid">
+          <div class="contact__info reveal">
+            <p class="eyebrow">Contact</p>
+            <h2>Start a <em class="serif-accent">conversation</em></h2>
+            <p class="lead">
+              Tell us about the vision. We’ll bring the precision. We typically
+              reply within 24 hours.
+            </p>
+            <ul class="contact__links">
+              <li>
+                <span>Email</span
+                ><a href="mailto:hello@onebyzero.co.in"
+                  >hello@onebyzero.co.in</a
+                >
+              </li>
+              <li>
+                <span>Instagram</span
+                ><a
+                  href="https://www.instagram.com/designonebyzero/"
+                  target="_blank"
+                  rel="noopener"
+                  >@designonebyzero</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-form reveal">
+            <form id="contactForm" method="POST">
+              <input
+                type="hidden"
+                name="access_key"
+                value="81baaf75-8af5-4acd-af6f-919eaf823999"
+              />
+              <div class="form-group">
+                <label for="email">email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                />
+                <div class="error" id="emailError">
+                  please enter a valid email address.
+                </div>
+              </div>
+              <div class="form-group clearfix">
+                <div class="half-width">
+                  <label for="name">name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    autocomplete="name"
+                  />
+                </div>
+                <div class="half-width">
+                  <label for="phone">phone number</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    pattern="[0-9+\s\-]{7,18}"
+                    required
+                    autocomplete="tel"
+                  />
+                  <div class="error" id="phoneError">
+                    please enter a valid phone number.
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="service">select a service</label>
+                <select id="service" name="service" required>
+                  <option value="">Choose a service</option>
+                  <option value="Web">Web Design</option>
+                  <option value="Art&Illustration">
+                    Art &amp; Illustration
+                  </option>
+                  <option value="Wedding">Wedding Design</option>
+                  <option value="Merch">Merchandise</option>
+                  <option value="Other">Other / Not Listed</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="message">message</label>
+                <textarea id="message" name="message" required></textarea>
+              </div>
+              <button
+                type="submit"
+                class="btn-obz btn-obz--primary btn-obz--block"
+              >
+                Get in touch
+                <span
+                  class="btn-obz__arrow sym sym--spark"
+                  aria-hidden="true"
+                ></span>
+              </button>
+              <div id="response" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="container-xl">
+        <div class="footer__top">
+          <div class="footer__pitch">
+            <p>
+              Make something meant to last.<br />
+
+              Whether it lives on a screen, on paper, or in someone’s hands.
+            </p>
+          </div>
+          <div class="footer__side">
+            <img
+              class="footer__logo"
+              src="media/logos/onebyzero_hw.png"
+              alt="OneByZero Studios"
+            />
+            <div class="social">
+              <a
+                href="https://www.instagram.com/designonebyzero/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Instagram"
+                ><img src="media/icons/instagram.svg" alt=""
+              /></a>
+              <!-- Add your Dribbble profile URL to the href below -->
+              <a href="#" aria-label="Dribbble"
+                ><img src="media/icons/dribble.svg" alt=""
+              /></a>
+              <a href="mailto:hello@onebyzero.co.in" aria-label="Email"
+                ><img src="media/icons/mail.svg" alt=""
+              /></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <span>© 2026 OneByZero Studios</span>
+          <span class="footer__love"
+            ><img src="media/icons/love.svg" alt="" width="15" height="15" />
+            Made with intent by OneByZero</span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script src="js/script.js"></script>
+    <script src="js/effects.js"></script>
+    <script type="module" src="js/hero3d.js"></script>
+  </body>
+</html>

@@ -34,83 +34,121 @@ document.addEventListener("DOMContentLoaded", () => {
   scrollFade();
 });
 
-document
-  .getElementById("contactForm")
-  .addEventListener("submit", function (event) {
-    event.preventDefault();
-    let isValid = true;
-    let email = document.getElementById("email");
-    let phone = document.getElementById("phone");
-    let emailError = document.getElementById("emailError");
-    let phoneError = document.getElementById("phoneError");
+/* Enquiry: one question at a time, then an email. Answers are sent with Web3Forms. */
+(() => {
+  const quiz = document.getElementById("quiz");
+  if (!quiz) return;
 
-    email.setCustomValidity("");
-    phone.setCustomValidity("");
+  const form = document.getElementById("quizForm");
+  const panes = [...form.querySelectorAll(".quiz__pane")]; // the questions, then the email step
+  const dots = [...document.querySelectorAll("#quizDots span")];
+  const stepLabel = document.getElementById("quizStep");
+  const backBtn = document.getElementById("quizBack");
+  const email = document.getElementById("quizEmail");
+  const err = document.getElementById("quizErr");
+  const sendBtn = document.getElementById("quizSend");
+  const done = document.getElementById("quizDone");
+  const doneText = document.getElementById("quizDoneText");
+  const total = panes.length;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const answers = {}; // question key -> chosen answer
+  let current = 0;
+  let sending = false;
 
-    if (!email.checkValidity()) {
-      email.setCustomValidity("Please enter a valid email address.");
-      email.reportValidity();
-      emailError.style.display = "block";
-      email.classList.add("shake");
-      isValid = false;
-    } else {
-      emailError.style.display = "none";
-      email.classList.remove("shake");
-    }
+  const show = (i, focus = true) => {
+    current = Math.max(0, Math.min(total - 1, i));
+    panes.forEach((p, n) => (p.hidden = n !== current));
+    dots.forEach((d, n) => {
+      d.classList.toggle("is-current", n === current);
+      d.classList.toggle("is-done", n < current);
+    });
+    stepLabel.textContent = `Step ${current + 1} of ${total}`;
+    backBtn.hidden = current === 0;
+    // restore the previous choice when coming back
+    panes[current].querySelectorAll(".quiz__opt").forEach((b) => {
+      const on = answers[panes[current].dataset.key] === b.dataset.value;
+      b.classList.toggle("is-selected", on);
+      b.setAttribute("aria-pressed", on);
+    });
+    if (!focus) return;
+    const target = panes[current].querySelector(".quiz__opt.is-selected, .quiz__opt, input");
+    if (target) target.focus({ preventScroll: true });
+  };
 
-    if (!phone.checkValidity()) {
-      phoneError.style.display = "block";
-      phone.classList.add("shake");
-      isValid = false;
-    } else {
-      phoneError.style.display = "none";
-      phone.classList.remove("shake");
-    }
-
-    if (isValid) {
-      sendEmail();
-    }
+  // Choose an answer, then move on
+  form.addEventListener("click", (e) => {
+    const btn = e.target.closest(".quiz__opt");
+    if (!btn) return;
+    const pane = btn.closest(".quiz__pane");
+    answers[pane.dataset.key] = btn.dataset.value;
+    pane.querySelectorAll(".quiz__opt").forEach((b) => {
+      b.classList.toggle("is-selected", b === btn);
+      b.setAttribute("aria-pressed", b === btn);
+    });
+    setTimeout(() => show(current + 1), reduced ? 0 : 280);
   });
 
-function sendEmail() {
-  const form = document.getElementById("contactForm");
-  const result = document.getElementById("response");
+  backBtn.addEventListener("click", () => show(current - 1));
 
-  const object = Object.fromEntries(new FormData(form));
-  const json = JSON.stringify(object);
+  email.addEventListener("input", () => (err.hidden = true));
 
-  result.innerHTML = "Please wait...";
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (sending) return;
+    if (!email.checkValidity() || !email.value.trim()) {
+      err.hidden = false;
+      email.focus();
+      return;
+    }
+    sending = true;
+    sendBtn.disabled = true;
+    const label = sendBtn.firstChild.textContent;
+    sendBtn.firstChild.textContent = "Sending… ";
 
-  fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: json,
-  })
-    .then(async (response) => {
-      let json = await response.json();
-      if (response.status == 200) {
-        result.innerHTML =
-          "We've got your message, we'll get back to you soon!";
-        result.style.color = "#e8e9ec";
-      } else {
-        console.log(response);
-        result.innerHTML = json.message;
-      }
-    })
-    .catch((error) => {
+    const payload = Object.fromEntries(new FormData(form));
+    Object.assign(payload, answers);
+    delete payload.botcheck; // Web3Forms reads the trap only when it is ticked
+    if (form.elements.botcheck.checked) payload.botcheck = true;
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok || data.success === false) throw new Error(data.message || "Request failed");
+      panes.forEach((p) => (p.hidden = true));
+      backBtn.hidden = true;
+      dots.forEach((d) => {
+        d.classList.remove("is-current");
+        d.classList.add("is-done");
+      });
+      stepLabel.textContent = "Sent";
+      doneText.textContent = "Thank you. We'll reply within 24 hours.";
+      done.hidden = false;
+    } catch (error) {
       console.log(error);
-      result.innerHTML =
-        "Something went wrong! Please try again in a few minutes or directly mail our website.";
-      result.style.color = "#D34942";
-    })
-    .then(function () {
-      form.reset();
-      setTimeout(() => {
-        result.innerHTML = "";
-        result.style.color = "";
-      }, 5000);
+      err.textContent =
+        "Something went wrong. Please try again, or email hello@onebyzero.co.in.";
+      err.hidden = false;
+      sendBtn.disabled = false;
+      sendBtn.firstChild.textContent = label;
+    }
+    sending = false;
+  });
+
+  // Buttons elsewhere on the page that carry data-service pre-answer the first question
+  const preset = { Wedding: "Wedding design", Merch: "Website, merch or other", Web: "Website, merch or other", Other: "Website, merch or other", "Art&Illustration": "Album or book cover" };
+  document.querySelectorAll("[data-service]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const value = preset[el.dataset.service];
+      if (value && done.hidden && current === 0) {
+        answers[panes[0].dataset.key] = value;
+        show(0, false);
+      }
     });
-}
+  });
+
+  show(0, false);
+})();
