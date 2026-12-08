@@ -71,7 +71,9 @@ document.addEventListener("DOMContentLoaded", () => {
       b.setAttribute("aria-pressed", on);
     });
     if (!focus) return;
-    const target = panes[current].querySelector(".quiz__opt.is-selected, .quiz__opt, input");
+    const target = panes[current].querySelector(
+      ".quiz__opt.is-selected, .quiz__opt, input",
+    );
     if (target) target.focus({ preventScroll: true });
   };
 
@@ -113,11 +115,15 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
         body: JSON.stringify(payload),
       });
       const data = await res.json();
-      if (!res.ok || data.success === false) throw new Error(data.message || "Request failed");
+      if (!res.ok || data.success === false)
+        throw new Error(data.message || "Request failed");
       panes.forEach((p) => (p.hidden = true));
       backBtn.hidden = true;
       dots.forEach((d) => {
@@ -139,7 +145,13 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Buttons elsewhere on the page that carry data-service pre-answer the first question
-  const preset = { Wedding: "Wedding design", Merch: "Website, merch or other", Web: "Website, merch or other", Other: "Website, merch or other", "Art&Illustration": "Album or book cover" };
+  const preset = {
+    Wedding: "Wedding design",
+    Merch: "Website, merch or other",
+    Web: "Website, merch or other",
+    Other: "Website, merch or other",
+    "Art&Illustration": "Album or book cover",
+  };
   document.querySelectorAll("[data-service]").forEach((el) => {
     el.addEventListener("click", () => {
       const value = preset[el.dataset.service];
@@ -151,4 +163,82 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   show(0, false);
+})();
+
+// Testimonials stack
+(function () {
+  const stage = document.getElementById("tm");
+  if (!stage) return;
+  const cards = [...stage.querySelectorAll(".tm__card")];
+  const count = document.getElementById("tmCount");
+  const n = cards.length;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0,
+    timer,
+    startX = null,
+    moved = false;
+
+  function render() {
+    cards.forEach((c, k) => {
+      let o = k - i;
+      if (o > n / 2) o -= n;
+      if (o < -n / 2) o += n;
+      c.style.setProperty("--o", o);
+      c.style.setProperty("--a", Math.abs(o));
+      c.dataset.pos = Math.abs(o) > 2 ? "far" : o;
+      c.setAttribute("aria-hidden", o !== 0);
+    });
+    count.textContent =
+      String(i + 1).padStart(2, "0") + " / " + String(n).padStart(2, "0");
+  }
+  function go(to) {
+    i = (to + n) % n;
+    render();
+  }
+  function play() {
+    if (!reduce) {
+      clearInterval(timer);
+      timer = setInterval(() => go(i + 1), 6000);
+    }
+  }
+  function stop() {
+    clearInterval(timer);
+  }
+
+  document.getElementById("tmPrev").addEventListener("click", () => {
+    go(i - 1);
+    play();
+  });
+  document.getElementById("tmNext").addEventListener("click", () => {
+    go(i + 1);
+    play();
+  });
+  cards.forEach((c, k) =>
+    c.addEventListener("click", () => {
+      if (!moved && k !== i) {
+        go(k);
+        play();
+      }
+    }),
+  );
+
+  stage.addEventListener("pointerdown", (e) => {
+    startX = e.clientX;
+    moved = false;
+  });
+  stage.addEventListener("pointerup", (e) => {
+    if (startX === null) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 40) {
+      moved = true;
+      go(i + (dx < 0 ? 1 : -1));
+      play();
+    }
+    startX = null;
+  });
+  stage.addEventListener("mouseenter", stop);
+  stage.addEventListener("mouseleave", play);
+
+  render();
+  play();
 })();
