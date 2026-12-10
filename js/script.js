@@ -125,6 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!res.ok || data.success === false)
         throw new Error(data.message || "Request failed");
       panes.forEach((p) => (p.hidden = true));
+      if (typeof fbq === "function") fbq("track", "Lead");
       backBtn.hidden = true;
       dots.forEach((d) => {
         d.classList.remove("is-current");
