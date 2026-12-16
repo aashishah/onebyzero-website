@@ -6,7 +6,7 @@ const B = [
     "img",
     "#2ddae0",
     "A minimal, magical design with a strong sense of adventure and fantastical elements and monotone color palettes.",
-    "../media/covers/FantasyIllustrated.jpg",
+    "../media/covers/FantasyIllustrated.webp",
   ],
   [
     "Our Resonating Souls",
@@ -15,7 +15,7 @@ const B = [
     "img",
     "#363d85",
     "Rain-soaked gothic streets, a glowing lantern and ornate gold lettering set the mood for a story of fate and the supernatural.",
-    "../media/covers/our-resonating-souls.jpg",
+    "../media/covers/our-resonating-souls.webp",
   ],
   [
     "Mending My Broken Pieces",
@@ -24,7 +24,7 @@ const B = [
     "img",
     "#ffffff",
     "A warm, hopeful design with subtle textures and a soft, comforting colour palette.",
-    "../media/covers/mmbp.jpg",
+    "../media/covers/mmbp.webp",
   ],
   [
     "When Halloween Was Green",
@@ -33,7 +33,7 @@ const B = [
     "img",
     "#d5733a",
     "A playful, spooky design depicting the actual story and some of it's elements.",
-    "../media/covers/whwg.png",
+    "../media/covers/whwg.webp",
   ],
   [
     "Echoes Of Now",
@@ -42,7 +42,7 @@ const B = [
     "img",
     "#dd945f",
     "A minimalist, modern design with a single bold element.",
-    "../media/covers/EchoesOfNow.jpg",
+    "../media/covers/EchoesOfNow.webp",
   ],
   [
     "Storm Forged",
@@ -51,7 +51,7 @@ const B = [
     "img",
     "#674eac",
     "A stormy, dramatic design with a strong sense of motion and a hint of magic.",
-    "../media/covers/StormForged.jpg",
+    "../media/covers/StormForged.webp",
   ],
   [
     "Within These Walls",
@@ -60,7 +60,7 @@ const B = [
     "img",
     "#a1170e",
     "Bold, dramatic design with a strong sense of tension and mystery.",
-    "../media/covers/WTW.jpg",
+    "../media/covers/WTW.webp",
   ],
 ];
 const $ = (s) => document.querySelector(s),

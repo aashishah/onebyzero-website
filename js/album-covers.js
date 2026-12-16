@@ -8,16 +8,16 @@
   // Covers shown on the sleeve, in this order. Paths are relative to portfolio/album-covers.html.
   // Square images work best (others are cropped to a square from the centre).
   const COVERS = [
-    "../media/covers/FEIN.jpeg",
-    "../media/covers/thismoonlightsuburbia.jpg",
-    "../media/covers/ikweethetnietv2.jpg",
-    "../media/covers/into_space.jpg",
-    "../media/covers/Islept2.jpg",
-    "../media/covers/luciddream.jpg",
-    "../media/covers/TL_Dark.jpg",
-    "../media/covers/yeha.jpg",
-    "../media/covers/ls2.jpg",
-    "../media/covers/MELTDOWN.jpeg",
+    "../media/covers/FEIN.webp",
+    "../media/covers/thismoonlightsuburbia.webp",
+    "../media/covers/ikweethetnietv2.webp",
+    "../media/covers/into_space.webp",
+    "../media/covers/Islept2.webp",
+    "../media/covers/luciddream.webp",
+    "../media/covers/TL_Dark.webp",
+    "../media/covers/yeha.webp",
+    "../media/covers/ls2.webp",
+    "../media/covers/MELTDOWN.webp",
   ];
   const INTERVAL = 3000; // milliseconds each cover stays on the sleeve
   /* ====================================================== */
